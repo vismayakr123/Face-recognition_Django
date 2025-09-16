@@ -1,0 +1,9 @@
+<h5>Images - {{ date }} / {{ hour }}</h5>
+<div style="display: flex; flex-wrap: wrap; gap: 10px;">
+    {% for img in images %}
+        <img src="{{ img }}" style="width: 150px; height: auto; border: 1px solid #ccc;" />
+    {% empty %}
+        <p>No images found.</p>
+    {% endfor %}
+</div>
+<a href="{% url 'captured_images_date' date=date %}">🔙 Back to Hours</a>

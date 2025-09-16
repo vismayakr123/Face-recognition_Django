@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center">Add Faculty</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-success">Add Faculty</button>
+    </form>
+    <a href="{% url 'faculty_list' %}" class="btn btn-secondary mt-3">Back</a>
+</div>
+{% endblock %}

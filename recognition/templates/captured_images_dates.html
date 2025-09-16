@@ -1,0 +1,8 @@
+<h5>Select a Date</h5>
+<ul>
+    {% for date in dates %}
+        <li><a href="{% url 'captured_images_date' date=date %}">{{ date }}</a></li>
+    {% empty %}
+        <li>No folders found</li>
+    {% endfor %}
+</ul>

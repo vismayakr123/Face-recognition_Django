@@ -1,0 +1,57 @@
+/* General page styling */
+body {
+    background-color: #f5f5f5;  /* Lighter grey for a clean look */
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+}
+
+/* Header styling */
+h2 {
+    color: #222;  /* Darker shade for contrast */
+    margin-top: 20px;
+    font-size: 24px;
+}
+
+/* Centering the table */
+.course-table-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh; /* Ensures vertical centering */
+}
+
+/* Table styling */
+table {
+    width: 50%;
+    border-collapse: collapse;
+    background-color: white;
+    border-radius: 10px; /* Rounded corners */
+    overflow: hidden; /* Ensures border-radius works */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+}
+
+/* Table headers */
+th, td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: center;
+}
+
+/* Table header styling */
+th {
+    background-color: #FFC0CB;
+    color: white;
+    font-size: 16px;
+}
+
+/* Hover effect for rows */
+tr:hover {
+    background-color: #FFC0CB;
+}
+
+/* Adjust column width for better readability */
+td {
+    font-size: 14px;
+}

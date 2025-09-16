@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <!-- Materialize CSS -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+    
+    <style>
+        /* Top Navbar */
+        .navbar {
+            background-color: #1565c0; /* Blue darken-3 */
+            padding: 0 20px;
+        }
+        
+        /* Sidebar Navigation */
+        .sidenav {
+            width: 250px;
+            padding-top: 20px;
+        }
+
+        .user-view {
+            padding: 20px;
+        }
+
+        /* Adjust content margin */
+        .main-content {
+            margin-left: 250px;
+            padding: 20px;
+        }
+
+        /* Sidebar Header */
+        .sidenav .user-view h5 {
+            margin: 0;
+        }
+
+        /* Sidebar Links */
+        .sidenav a {
+            color: #1565c0;
+            font-size: 16px;
+        }
+
+        /* Active Sidebar Link */
+        .sidenav a:hover {
+            background-color: #bbfbec;
+        }
+
+        /* Centered Headline */
+        .headline {
+            font-size: 48px; /* Large font size */
+            font-weight: bold;
+            color: #2d3436;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        /* Smaller Headline */
+        .sub-headline {
+            font-size: 24px; /* Smaller font size */
+            font-weight: normal;
+            color: #7f8c8d;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        /* Background Image */
+        body {
+            background-image: url('/static/css/images/college_images/background.jpg');
+
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        /* Adjust content to be more readable on the background */
+        .main-content {
+            background-color: rgba(255, 255, 255, 0.8); /* White background with some transparency */
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Navigation Bar -->
+    <nav class="navbar">
+        <!-- <div class="nav-wrapper">
+            <a href="#" class="brand-logo">Dashboard</a>
+            <a href="#" data-target="slide-out" class="sidenav-trigger"><i class="material-icons">menu</i></a>
+        </div> -->
+    </nav>
+
+    <!-- Sidebar Navigation -->
+    <ul id="slide-out" class="sidenav sidenav-fixed">
+        <li>
+            <div class="user-view blue darken-5" style="margin-top: -20px; padding-top: 20px;">
+                <h5 class="white-text center-align" style="padding: 20px;">Navigation</h5>
+            </div>
+        </li>
+        <li><a href="#" class="waves-effect load-content" data-url="{% url 'student_list' %}"><i class="material-icons">school</i>Students</a></li>
+        <li><a href="#" class="waves-effect load-content" data-url="{% url 'faculty_list' %}"><i class="material-icons">person</i>Faculty</a></li>
+        <li><a href="#" class="waves-effect load-content" data-url="{% url 'course_list' %}"><i class="material-icons">library_books</i>Courses</a></li>
+        <li><a href="#" class="waves-effect load-content" data-url="{% url 'class_list' %}"><i class="material-icons">business</i>Classes</a></li>
+        <li><a href="#" class="waves-effect load-content" data-url="{% url 'attendance_list' %}"><i class="material-icons">event</i>Attendance</a></li>
+        <li><a href="#" class="waves-effect load-content" data-url="{% url 'captured_images' %}"><i class="material-icons">folder</i>Captured Images</a></li>
+    </ul>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Headline for the Dashboard -->
+        <div class="headline">AI Attendance System</div>
+    
+        <!-- Sub-Headline -->
+        <div class="sub-headline">CCSIT Mannarkkad</div>
+    
+        <div id="content-area">
+            <h4>Welcome, {{ request.user.first_name }}!</h4>
+            
+            {% if request.user.is_student %}
+                <h5>Your Details</h5>
+                <p>Student Name: {{ request.user.first_name }} {{ request.user.last_name }}</p>
+                <p>Attendance Report: {{ student_attendance }}</p>
+            {% elif request.user.is_faculty %}
+                <h5>Faculty Dashboard</h5>
+                <p>Here you can view your courses, students, and reports.</p>
+            {% elif request.user.is_admin %}
+                <h5>Admin Dashboard</h5>
+                <p>Manage all users, attendance, and reports here.</p>
+            {% else %}
+                <h5>Please log in to access the dashboard.</h5>
+            {% endif %}
+        </div>
+    </div>
+    
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var elems = document.querySelectorAll('.sidenav');
+            var instances = M.Sidenav.init(elems);
+        });
+    </script>
+    <script>
+        $(document).ready(function () {
+            $('.load-content').on('click', function (e) {
+                e.preventDefault();
+                const url = $(this).data('url');
+    
+                $('#content-area').html('<p>Loading...</p>');
+    
+                $.ajax({
+                    url: url,
+                    type: 'GET',
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest'
+                    },
+                    success: function (response) {
+                        $('#content-area').html(response);
+                    },
+                    error: function () {
+                        $('#content-area').html('<p style="color:red;">Failed to load content.</p>');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

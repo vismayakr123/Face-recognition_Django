@@ -1,0 +1,9 @@
+<h5>Folders on {{ date }}</h5>
+<ul>
+    {% for hour in hours %}
+        <li><a href="{% url 'captured_images_hour' date=date hour=hour %}">{{ hour }}</a></li>
+    {% empty %}
+        <li>No hour folders found</li>
+    {% endfor %}
+</ul>
+<a href="{% url 'captured_images' %}">🔙 Back to Dates</a>

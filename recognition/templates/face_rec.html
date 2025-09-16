@@ -1,0 +1,40 @@
+<!-- face_dashboard.html -->
+
+<h4>Face Recognition Dashboard</h4>
+
+<form method="get">
+    <div class="input-field">
+        <input type="text" name="q" placeholder="Search name..." value="{{ request.GET.q }}">
+        <label for="q">Search by Name or Email</label>
+    </div>
+    <button class="btn blue darken-2" type="submit">Search</button>
+</form>
+
+{% if messages %}
+    <ul class="collection">
+    {% for msg in messages %}
+        <li class="collection-item {{ msg.tags }}">{{ msg }}</li>
+    {% endfor %}
+    </ul>
+{% endif %}
+
+<table class="striped">
+    <thead>
+        <tr><th>Name</th><th>Email</th><th>Action</th></tr>
+    </thead>
+    <tbody>
+        {% for row in data.itertuples %}
+        <tr>
+            <td>{{ row.Name }}</td>
+            <td>{{ row.email }}</td>
+            <td>
+                <form method="post">
+                    {% csrf_token %}
+                    <input type="hidden" name="delete_key" value="{{ row.Name }}#{{ row.email }}">
+                    <button class="btn red" type="submit">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>

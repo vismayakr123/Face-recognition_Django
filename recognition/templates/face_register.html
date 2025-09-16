@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Face Registration</title>
+    <script>
+        let videoStream;
+    
+        async function sendCapturedImage(imgData) {
+    const studentId = document.getElementById("student_id").value;
+    
+    // Prepare the JSON payload
+    const payload = {
+        student_id: studentId,
+        image: imgData
+    };
+
+    // Send the request as JSON
+    const response = await fetch("/recognition/face_register/", {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',  // Specify content type as JSON
+        },
+        body: JSON.stringify(payload)  // Convert the payload to JSON
+    });
+
+    const result = await response.json();
+    console.log(result);  // Check the result in the console
+
+    if (result.success) {
+        alert('Face registered successfully!');
+    } else {
+        alert('Failed to register face: ' + result.error);
+    }
+}
+
+    </script>
+    
+    
+</head>
+<body onload="startVideo()">
+    <h2>Register Face for Attendance</h2>
+    <form onsubmit="return false;">
+        <label for="student_id">Student ID:</label>
+        <input type="text" id="student_id" name="student_id" required><br><br>
+        <video id="videoElement" width="640" height="480" autoplay></video><br><br>
+        <button type="button" onclick="captureImage()">Capture Face</button>
+    </form>
+    
+</body>
+</html>
